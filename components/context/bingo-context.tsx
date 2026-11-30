@@ -1,16 +1,21 @@
+"use client";
+
 import {
   createContext,
   Dispatch,
   SetStateAction,
   useContext,
+  useRef,
   useState,
 } from "react";
+import { MensagemCanalSincronizacao } from "../hooks/inicializar-funcoes-local-storage";
 
 const MINIMO_QTDE_NUMEROS = 5;
 const MAXIMO_QTDE_NUMEROS = 100;
 const QTDE_PADRAO_NUMEROS = 75;
 
 type BingoContextType = {
+  canalSincronizacao: React.RefObject<BroadcastChannel | null>;
   minNumbers: number;
   maxNumbers: number;
   defaultNumbers: number;
@@ -24,6 +29,11 @@ type BingoContextType = {
   setQtdeNumeros: React.Dispatch<React.SetStateAction<number>>;
   vivaVozAtivada: boolean;
   setVivaVozAtivada: React.Dispatch<React.SetStateAction<boolean>>;
+  todosNumerosForamSorteados: boolean;
+  configBingoAberto: boolean;
+  setConfigBingoAberto: Dispatch<SetStateAction<boolean>>;
+  editarNumerosAtivo: boolean;
+  setEditarNumerosAtivo: Dispatch<SetStateAction<boolean>>;
   pegarNumeroAleatorio: (minimo: number, maximo: number) => number;
   falarNumeroVozAlta: (numero: number) => void;
   sortearNumero: () => void;
@@ -31,11 +41,6 @@ type BingoContextType = {
   alternarVivaVoz: (estado: boolean) => void;
   alternarNumeroSorteado: (numero: number) => void;
   confirmarReiniciarSorteio: () => void;
-  todosNumerosForamSorteados: boolean;
-  configBingoAberto: boolean;
-  setConfigBingoAberto: Dispatch<SetStateAction<boolean>>;
-  editarNumerosAtivo: boolean;
-  setEditarNumerosAtivo: Dispatch<SetStateAction<boolean>>;
 };
 
 const BingoContext = createContext<BingoContextType | null>(null);
@@ -51,6 +56,8 @@ const useBingoContext = () => {
 };
 
 const BingoContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const canalSincronizacao = useRef<BroadcastChannel | null>(null);
+
   const [numeroSorteado, setNumeroSorteado] = useState<number | null>(null);
   const [numerosSorteados, setNumerosSorteados] = useState<Array<number>>([]);
   const [novaQtdeNumeros, setNovaQtdeNumeros] =
@@ -77,6 +84,12 @@ const BingoContextProvider = ({ children }: { children: React.ReactNode }) => {
     speechSynthesis.speak(utterance);
   };
 
+  const enviarMensagemCanalSincronizacao = (
+    mensagem: MensagemCanalSincronizacao,
+  ) => {
+    canalSincronizacao.current?.postMessage(mensagem);
+  };
+
   const sortearNumero = () => {
     if (numerosSorteados.length >= qtdeNumeros) {
       return;
@@ -96,20 +109,32 @@ const BingoContextProvider = ({ children }: { children: React.ReactNode }) => {
         achouNumeroJaSorteado = false;
       }
     }
+
+    const novosNumerosSorteados = [numeroSorteado, ...numerosSorteados];
+
     setNumeroSorteado(numeroSorteado);
-    setNumerosSorteados([numeroSorteado, ...numerosSorteados]);
+    setNumerosSorteados(novosNumerosSorteados);
+    enviarMensagemCanalSincronizacao({
+      numeroSorteado: numeroSorteado,
+      numerosSorteados: novosNumerosSorteados,
+    });
     if (vivaVozAtivada) falarNumeroVozAlta(numeroSorteado);
   };
 
   const reiniciarSorteio = () => {
-    const qtdeNumerosAux = Math.max(
+    const novaQtdeNumerosAux = Math.max(
       Math.min(novaQtdeNumeros || QTDE_PADRAO_NUMEROS, MAXIMO_QTDE_NUMEROS),
       MINIMO_QTDE_NUMEROS,
     );
 
     setNumeroSorteado(null);
     setNumerosSorteados([]);
-    setQtdeNumeros(qtdeNumerosAux);
+    setQtdeNumeros(novaQtdeNumerosAux);
+    enviarMensagemCanalSincronizacao({
+      numeroSorteado: 0,
+      numerosSorteados: [],
+      qtdeNumeros: novaQtdeNumerosAux,
+    });
     setConfigBingoAberto(false);
   };
 
@@ -132,14 +157,22 @@ const BingoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const alternarNumeroSorteado = (numero: number) => {
     if (!numerosSorteados.includes(numero)) {
-      setNumerosSorteados([numero, ...numerosSorteados]);
+      const novosNumerosSorteados = [numero, ...numerosSorteados];
+      setNumerosSorteados(novosNumerosSorteados);
+      enviarMensagemCanalSincronizacao({
+        numerosSorteados: novosNumerosSorteados,
+      });
       return;
     }
-    setNumerosSorteados(
-      numerosSorteados.filter(
-        (numeroJaSorteado) => numeroJaSorteado !== numero,
-      ),
+
+    const novosNumerosSorteados = numerosSorteados.filter(
+      (numeroJaSorteado) => numeroJaSorteado !== numero,
     );
+
+    setNumerosSorteados(novosNumerosSorteados);
+    enviarMensagemCanalSincronizacao({
+      numerosSorteados: novosNumerosSorteados,
+    });
     if (numeroSorteado === numero) {
       setNumeroSorteado(null);
     }
@@ -150,6 +183,7 @@ const BingoContextProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <BingoContext.Provider
       value={{
+        canalSincronizacao,
         minNumbers: MINIMO_QTDE_NUMEROS,
         maxNumbers: MAXIMO_QTDE_NUMEROS,
         defaultNumbers: QTDE_PADRAO_NUMEROS,

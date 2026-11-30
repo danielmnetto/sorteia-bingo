@@ -1,3 +1,5 @@
+"use client";
+
 import CartelaNumero from "./cartela-numero";
 import { useBingoContext } from "./context/bingo-context";
 import inicializarFuncoesLocalStorage from "./hooks/inicializar-funcoes-local-storage";

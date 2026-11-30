@@ -1,3 +1,5 @@
+"use client";
+
 import { HourglassIcon } from "lucide-react";
 import { useBingoContext } from "./context/bingo-context";
 

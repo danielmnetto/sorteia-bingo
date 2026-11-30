@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "./ui/button";
 import { CircleOffIcon, DicesIcon } from "lucide-react";
 import { useBingoContext } from "./context/bingo-context";

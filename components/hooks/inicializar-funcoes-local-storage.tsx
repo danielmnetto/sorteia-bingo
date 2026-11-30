@@ -1,11 +1,21 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { useBingoContext } from "../context/bingo-context";
 
 const STORAGE_KEY_NUMEROS = "sorteia-bingo-numeros";
 const STORAGE_KEY_CONFIG_LOCAL = "sorteia-bingo-config";
+const CANAL_SINCRONIZACAO = "sorteia-bingo-canal-sincronizacao";
+
+type MensagemCanalSincronizacao = {
+  numeroSorteado?: number | null;
+  numerosSorteados: number[];
+  qtdeNumeros?: number;
+};
 
 const inicializarFuncoesLocalStorage = () => {
   const {
+    canalSincronizacao,
     minNumbers,
     maxNumbers,
     numerosSorteados,
@@ -60,10 +70,32 @@ const inicializarFuncoesLocalStorage = () => {
     }
   };
 
+  const tratarMensagemCanalSincronizacao = (
+    mensagem: MensagemCanalSincronizacao,
+  ) => {
+    const numeroSorteado = mensagem.numeroSorteado;
+    const numerosSorteados = mensagem?.numerosSorteados;
+    const qtdeNumeros = mensagem?.qtdeNumeros;
+
+    console.log("mensagem recebida do canal de sincronização:", mensagem);
+
+    if (numeroSorteado != undefined) setNumeroSorteado(numeroSorteado);
+    if (Array.isArray(numerosSorteados)) setNumerosSorteados(numerosSorteados);
+    if (qtdeNumeros != undefined) setQtdeNumeros(qtdeNumeros);
+  };
+
   useEffect(() => {
     carregarNumerosSorteadosDoStorage();
     carregarConfigDoStorage();
     setDadosCarregados(true);
+
+    const novoCanalSincronizacao = new BroadcastChannel(CANAL_SINCRONIZACAO);
+
+    canalSincronizacao.current = novoCanalSincronizacao;
+    novoCanalSincronizacao.onmessage = (e) =>
+      tratarMensagemCanalSincronizacao(e.data as MensagemCanalSincronizacao);
+
+    return () => novoCanalSincronizacao.close();
   }, []);
 
   useEffect(() => {
@@ -80,3 +112,4 @@ const inicializarFuncoesLocalStorage = () => {
 };
 
 export default inicializarFuncoesLocalStorage;
+export type { MensagemCanalSincronizacao };

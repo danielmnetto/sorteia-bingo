@@ -1,3 +1,5 @@
+"use client";
+
 import { CheckIcon, PencilIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import { useBingoContext } from "./context/bingo-context";
