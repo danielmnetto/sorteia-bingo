@@ -1,3 +1,4 @@
+import HistoricoNumerosSorteados from "@/components/historico-numeros-sorteados";
 import PainelNumeroDaVez from "@/components/painel-numero-da-vez";
 import TabelaDeNumeros from "@/components/tabela-numeros";
 
@@ -8,8 +9,9 @@ const Painel = () => {
         <div className="w-full h-full overflow-auto">
           <TabelaDeNumeros />
         </div>
-        <div className="w-96 flex flex-col">
+        <div className="w-96 flex flex-col gap-4 items-center">
           <PainelNumeroDaVez />
+          <HistoricoNumerosSorteados />
         </div>
       </div>
     </div>
