@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import ButtonConfiguracoesBingo from "@/components/button-configuracoes-bingo";
 import TabelaDeNumeros from "@/components/tabela-numeros";
 import PainelNumeroDaVez from "@/components/painel-numero-da-vez";
@@ -5,6 +6,10 @@ import ButtonSortearNumero from "@/components/button-sortear-numero";
 import ButtonReiniciarSorteio from "@/components/button-reiniciar-sorteio";
 import ButtonNovoSorteio from "@/components/button-novo-sorteio";
 import ButtonEditarNumeros from "@/components/button-editar-numeros";
+
+export const metadata: Metadata = {
+  title: "Controle do Bingo"
+}
 
 export default function Home() {
   return (

@@ -8,7 +8,10 @@ const fontInter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sorteia Bingo",
+  title: {
+    default: "Sorteia Bingo",
+    template: "%s - Sorteia Bingo"
+  },
   description: "Sorteia Bingo",
 };
 

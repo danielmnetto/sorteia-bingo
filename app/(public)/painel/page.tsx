@@ -1,6 +1,11 @@
+import { Metadata } from "next";
 import HistoricoNumerosSorteados from "@/components/historico-numeros-sorteados";
 import PainelNumeroDaVez from "@/components/painel-numero-da-vez";
 import TabelaDeNumeros from "@/components/tabela-numeros";
+
+export const metadata: Metadata = {
+  title: "Painel de números"
+}
 
 const Painel = () => {
   return (
