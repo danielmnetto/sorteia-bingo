@@ -13,6 +13,7 @@ import { Switch } from "./ui/switch";
 import { Label } from "./ui/label";
 import { Separator } from "./ui/separator";
 import { useBingoContext } from "./context/bingo-context";
+import ButtonAbrirTabelaNovaAba from "./button-abrir-tabela-nova-aba";
 
 const ButtonConfiguracoesBingo = () => {
   const {
@@ -54,6 +55,7 @@ const ButtonConfiguracoesBingo = () => {
               Quando ligado, um locutor irá anunciar os números sorteados.
             </p>
           </div>
+          <ButtonAbrirTabelaNovaAba />
         </div>
       </DialogContent>
     </Dialog>
