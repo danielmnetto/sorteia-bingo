@@ -20,8 +20,9 @@ const ButtonReiniciarSorteio = () => {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="destructive" size="icon-xl">
+        <Button variant="destructive" size="lg">
           <RotateCcw className="size-6" />
+          <span>Reiniciar</span>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>

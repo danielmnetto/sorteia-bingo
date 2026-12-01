@@ -10,6 +10,7 @@ const ButtonSortearNumero = () => {
 
   return (
     <Button
+      className="w-full"
       onClick={sortearNumero}
       disabled={todosNumerosForamSorteados || editarNumerosAtivo}
       variant="default"

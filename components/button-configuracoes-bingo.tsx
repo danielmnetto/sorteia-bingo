@@ -26,8 +26,8 @@ const ButtonConfiguracoesBingo = () => {
   return (
     <Dialog open={configBingoAberto} onOpenChange={setConfigBingoAberto}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="xl">
-          <SettingsIcon className="size-8 text-primary" />
+        <Button variant="outline" size="lg">
+          <SettingsIcon className="size-5 text-primary" />
           <span>Configurações</span>
         </Button>
       </DialogTrigger>

@@ -28,8 +28,8 @@ const ButtonNovoSorteio = () => {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="destructive" size="xl">
-          <BroomSparklesIcon className="size-6" />
+        <Button variant="destructive" size="lg">
+          <BroomSparklesIcon className="size-5" />
           <span>Novo sorteio</span>
         </Button>
       </AlertDialogTrigger>

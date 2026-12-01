@@ -12,15 +12,15 @@ const ButtonEditarNumeros = () => {
   };
 
   return (
-    <Button variant="outline" size="xl" onClick={onClick}>
+    <Button variant="outline" size="lg" onClick={onClick}>
       {editarNumerosAtivo ? (
         <>
-          <CheckIcon className="size-6" />
+          <CheckIcon className="size-5" />
           <span>Fechar edição de números</span>
         </>
       ) : (
         <>
-          <PencilIcon className="size-6" />
+          <PencilIcon className="size-5" />
           <span>Editar números</span>
         </>
       )}
